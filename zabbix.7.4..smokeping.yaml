@@ -1,0 +1,547 @@
+zabbix_export:
+  version: '7.4'
+
+  templates:
+    - uuid: a3c73c746c2b4f1e892794b741d18ac2
+      template: ISP.Tools Smokeping
+      name: ISP.Tools Smokeping
+      description: Smokeping via API ISP Tools
+
+      groups:
+        - name: Templates
+
+      macros:
+        - macro: '{$PROBE_ID}'
+          value: '168'
+        - macro: '{$RAPIDAPI_KEY}'
+          value: CHAVE_AQUI
+
+      items:
+        - uuid: a0d8bcc829d44b1683f71c6ec6fecf61
+          name: Smokeping - Raw JSON
+          type: HTTP_AGENT
+          key: isp.smokeping.raw
+          delay: 60s
+          trends: '0'
+          value_type: TEXT
+          url: https://isp-tools.p.rapidapi.com/smokeping/{$PROBE_ID}/{HOST.CONN}
+          headers:
+            - name: x-rapidapi-key
+              value: '{$RAPIDAPI_KEY}'
+            - name: x-rapidapi-host
+              value: isp-tools.p.rapidapi.com
+
+        - uuid: d30204d894b74d919e1e74d7432f6c48
+          name: Smokeping - Min RTT
+          type: DEPENDENT
+          key: isp.smokeping.min
+          delay: '0'
+          value_type: FLOAT
+          master_item:
+            key: isp.smokeping.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.data.min_ms
+
+        - uuid: e7c84e6b95b74cf4ae772d7a8a9d3acb
+          name: Smokeping - Median RTT
+          type: DEPENDENT
+          key: isp.smokeping.median
+          delay: '0'
+          value_type: FLOAT
+          master_item:
+            key: isp.smokeping.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.data.median_ms
+
+        - uuid: b9b701e3856d44d68cdc760832b79e0a
+          name: Smokeping - Max RTT
+          type: DEPENDENT
+          key: isp.smokeping.max
+          delay: '0'
+          value_type: FLOAT
+          master_item:
+            key: isp.smokeping.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.data.max_ms
+
+        - uuid: c4f20009919449e9983524b0f4196460
+          name: Smokeping - Packet Loss %
+          type: DEPENDENT
+          key: isp.smokeping.loss
+          delay: '0'
+          value_type: FLOAT
+          master_item:
+            key: isp.smokeping.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.data.loss_pct
+
+        - uuid: ffe0c34c7ccd4baca2d15aa372aa711a
+          name: Smokeping - TTL
+          type: DEPENDENT
+          key: isp.smokeping.ttl
+          delay: '0'
+          value_type: UNSIGNED
+          master_item:
+            key: isp.smokeping.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.data.ttl
+
+        - uuid: f38bf57d896546a1b087423efad8500c
+          name: Smokeping - Packets Sent
+          type: DEPENDENT
+          key: isp.smokeping.sent
+          delay: '0'
+          value_type: UNSIGNED
+          master_item:
+            key: isp.smokeping.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.data.sent
+
+        - uuid: 07af3c1fe1294b8fbd3eef8d0eea4555
+          name: Smokeping - Packets Received
+          type: DEPENDENT
+          key: isp.smokeping.received
+          delay: '0'
+          value_type: UNSIGNED
+          master_item:
+            key: isp.smokeping.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.data.received
+
+        - uuid: c05ffd8ef69747cc89dde13c10a2993d
+          name: Smokeping - Timestamp
+          type: DEPENDENT
+          key: isp.smokeping.timestamp
+          delay: '0'
+          value_type: TEXT
+          master_item:
+            key: isp.smokeping.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.data.timestamp
+
+        - uuid: 2c3b8b089c334dd3ab1ac0b8dabf1ad2
+          name: Smokeping - Raw Result 1
+          type: DEPENDENT
+          key: isp.smokeping.raw.1
+          delay: '0'
+          value_type: FLOAT
+          master_item:
+            key: isp.smokeping.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.data.raw_results[0]
+
+        - uuid: 5bb9f3f570144d7b9a197c6e26e39329
+          name: Smokeping - Raw Result 2
+          type: DEPENDENT
+          key: isp.smokeping.raw.2
+          delay: '0'
+          value_type: FLOAT
+          master_item:
+            key: isp.smokeping.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.data.raw_results[1]
+
+        - uuid: 4f862323d5174bcf988a431122b40a06
+          name: Smokeping - Raw Result 3
+          type: DEPENDENT
+          key: isp.smokeping.raw.3
+          delay: '0'
+          value_type: FLOAT
+          master_item:
+            key: isp.smokeping.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.data.raw_results[2]
+
+        - uuid: 92cb764cd6fe4d5ab3c24959164bbf67
+          name: Smokeping - Raw Result 4
+          type: DEPENDENT
+          key: isp.smokeping.raw.4
+          delay: '0'
+          value_type: FLOAT
+          master_item:
+            key: isp.smokeping.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.data.raw_results[3]
+
+        - uuid: 3dd78dd5b8bd4084b4c7e303846282e7
+          name: Smokeping - Raw Result 5
+          type: DEPENDENT
+          key: isp.smokeping.raw.5
+          delay: '0'
+          value_type: FLOAT
+          master_item:
+            key: isp.smokeping.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.data.raw_results[4]
+
+        - uuid: d552cbab6b8b4c1aa8cdd2de4a9e5076
+          name: Smokeping - Raw Result 6
+          type: DEPENDENT
+          key: isp.smokeping.raw.6
+          delay: '0'
+          value_type: FLOAT
+          master_item:
+            key: isp.smokeping.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.data.raw_results[5]
+
+        - uuid: 711cc8af93c348a2a893598688ecba79
+          name: Smokeping - Raw Result 7
+          type: DEPENDENT
+          key: isp.smokeping.raw.7
+          delay: '0'
+          value_type: FLOAT
+          master_item:
+            key: isp.smokeping.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.data.raw_results[6]
+
+        - uuid: 6e38552e3c224b358b0e1b5fc5152eee
+          name: Smokeping - Raw Result 8
+          type: DEPENDENT
+          key: isp.smokeping.raw.8
+          delay: '0'
+          value_type: FLOAT
+          master_item:
+            key: isp.smokeping.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.data.raw_results[7]
+
+        - uuid: 9f07d29b87b14215a53b9afc7d59af36
+          name: Smokeping - Raw Result 9
+          type: DEPENDENT
+          key: isp.smokeping.raw.9
+          delay: '0'
+          value_type: FLOAT
+          master_item:
+            key: isp.smokeping.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.data.raw_results[8]
+
+        - uuid: 4d314a9f8ec1474ba553fd02d603e211
+          name: Smokeping - Raw Result 10
+          type: DEPENDENT
+          key: isp.smokeping.raw.10
+          delay: '0'
+          value_type: FLOAT
+          master_item:
+            key: isp.smokeping.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.data.raw_results[9]
+
+        - uuid: 22339277a30e4006bb9dcd20c1fc9d92
+          name: Smokeping - Raw Result 11
+          type: DEPENDENT
+          key: isp.smokeping.raw.11
+          delay: '0'
+          value_type: FLOAT
+          master_item:
+            key: isp.smokeping.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.data.raw_results[10]
+
+        - uuid: e262901c16df4efbae61215a6c7dc193
+          name: Smokeping - Raw Result 12
+          type: DEPENDENT
+          key: isp.smokeping.raw.12
+          delay: '0'
+          value_type: FLOAT
+          master_item:
+            key: isp.smokeping.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.data.raw_results[11]
+
+        - uuid: 567dbc0d49d34adaab7c13df7cd3b44e
+          name: Smokeping - Raw Result 13
+          type: DEPENDENT
+          key: isp.smokeping.raw.13
+          delay: '0'
+          value_type: FLOAT
+          master_item:
+            key: isp.smokeping.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.data.raw_results[12]
+
+        - uuid: 62a4e3ec21b44e8e9b1805d42b2970d2
+          name: Smokeping - Raw Result 14
+          type: DEPENDENT
+          key: isp.smokeping.raw.14
+          delay: '0'
+          value_type: FLOAT
+          master_item:
+            key: isp.smokeping.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.data.raw_results[13]
+
+        - uuid: da3f1b9e6ad14617af3afb8b9e015155
+          name: Smokeping - Raw Result 15
+          type: DEPENDENT
+          key: isp.smokeping.raw.15
+          delay: '0'
+          value_type: FLOAT
+          master_item:
+            key: isp.smokeping.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.data.raw_results[14]
+
+        - uuid: eef63d8e9d4c45b2b2cd53c5d19bb2c6
+          name: Smokeping - Raw Result 16
+          type: DEPENDENT
+          key: isp.smokeping.raw.16
+          delay: '0'
+          value_type: FLOAT
+          master_item:
+            key: isp.smokeping.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.data.raw_results[15]
+
+        - uuid: 13d50e14619e4ab1b8449882ddfe1b07
+          name: Smokeping - Raw Result 17
+          type: DEPENDENT
+          key: isp.smokeping.raw.17
+          delay: '0'
+          value_type: FLOAT
+          master_item:
+            key: isp.smokeping.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.data.raw_results[16]
+
+        - uuid: cf9eebbe9d4841cea1d9cc19665c6ab3
+          name: Smokeping - Raw Result 18
+          type: DEPENDENT
+          key: isp.smokeping.raw.18
+          delay: '0'
+          value_type: FLOAT
+          master_item:
+            key: isp.smokeping.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.data.raw_results[17]
+
+        - uuid: 58eea97b9ea045838dfdf2330aaddb0b
+          name: Smokeping - Raw Result 19
+          type: DEPENDENT
+          key: isp.smokeping.raw.19
+          delay: '0'
+          value_type: FLOAT
+          master_item:
+            key: isp.smokeping.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.data.raw_results[18]
+
+        - uuid: 4d5240f996ac4c71968d7ef98f7d5d3b
+          name: Smokeping - Raw Result 20
+          type: DEPENDENT
+          key: isp.smokeping.raw.20
+          delay: '0'
+          value_type: FLOAT
+          master_item:
+            key: isp.smokeping.raw
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.data.raw_results[19]
+
+  triggers:
+    - uuid: 7d4cba39c4c74c52b53f3ff9ea34af97
+      expression: last(/ISP.Tools Smokeping/isp.smokeping.loss)>0
+      name: Smokeping - Perda de pacotes detectada
+      priority: WARNING
+
+    - uuid: b31bfe6835fa4cc097c220e721cda11e
+      expression: last(/ISP.Tools Smokeping/isp.smokeping.loss)>20
+      name: Smokeping - Perda acima de 20%
+      priority: AVERAGE
+
+    - uuid: 64db8e249a614f138cff7b7b175862f6
+      expression: last(/ISP.Tools Smokeping/isp.smokeping.loss)>50
+      name: Smokeping - Perda acima de 50%
+      priority: HIGH
+
+    - uuid: 2bbdd51cc7834b3b9af12e418987f796
+      expression: last(/ISP.Tools Smokeping/isp.smokeping.median)>80
+      name: Smokeping - Latência elevada (RTT mediano > 80 ms)
+      priority: WARNING
+
+    - uuid: 8f0b2b6bec344ab2b28e3d8cf5a73232
+      expression: last(/ISP.Tools Smokeping/isp.smokeping.median)>150
+      name: Smokeping - Latência muito alta (RTT > 150 ms)
+      priority: AVERAGE
+
+    - uuid: afa78ee64da241979f5261d10d9a220a
+      expression: last(/ISP.Tools Smokeping/isp.smokeping.max)>250
+      name: Smokeping - Picos de latência (> 250 ms)
+      priority: HIGH
+
+    - uuid: 86214732ff0f4c6f9888818617a24f87
+      expression: avg(/ISP.Tools Smokeping/isp.smokeping.median,5m) > last(/ISP.Tools Smokeping/isp.smokeping.median)*1.8
+      name: Smokeping - Instabilidade detectada (RTT oscilando)
+      priority: WARNING
+
+  graphs:
+    - uuid: 5b4df8389c474d829cd53b66bdb2f0fe
+      name: Smokeping - RTT (Min / Median / Max)
+      width: '900'
+      height: '200'
+      graph_items:
+        - color: '009900'
+          item:
+            host: ISP.Tools Smokeping
+            key: isp.smokeping.min
+        - color: '0000FF'
+          item:
+            host: ISP.Tools Smokeping
+            key: isp.smokeping.median
+        - color: 'FF0000'
+          item:
+            host: ISP.Tools Smokeping
+            key: isp.smokeping.max
+
+    - uuid: d45f84b42f6044b183908b97e8a0fc8e
+      name: Smokeping - Packet Loss %
+      width: '600'
+      height: '200'
+      graph_items:
+        - color: 'FF0000'
+          item:
+            host: ISP.Tools Smokeping
+            key: isp.smokeping.loss
+
+    - uuid: 3ca9f2e26fd449748d7706a21e8bde8c
+      name: Smokeping - Raw Results (20 amostras)
+      width: '900'
+      height: '300'
+      graph_items:
+        - color: '0066FF'
+          item:
+            host: ISP.Tools Smokeping
+            key: isp.smokeping.raw.1
+        - color: '33CC33'
+          item:
+            host: ISP.Tools Smokeping
+            key: isp.smokeping.raw.2
+        - color: 'FF6600'
+          item:
+            host: ISP.Tools Smokeping
+            key: isp.smokeping.raw.3
+        - color: '9900CC'
+          item:
+            host: ISP.Tools Smokeping
+            key: isp.smokeping.raw.4
+        - color: 'CC0000'
+          item:
+            host: ISP.Tools Smokeping
+            key: isp.smokeping.raw.5
+        - color: '0099CC'
+          item:
+            host: ISP.Tools Smokeping
+            key: isp.smokeping.raw.6
+        - color: 'CC9900'
+          item:
+            host: ISP.Tools Smokeping
+            key: isp.smokeping.raw.7
+        - color: '33CC99'
+          item:
+            host: ISP.Tools Smokeping
+            key: isp.smokeping.raw.8
+        - color: '6633CC'
+          item:
+            host: ISP.Tools Smokeping
+            key: isp.smokeping.raw.9
+        - color: 'FF0033'
+          item:
+            host: ISP.Tools Smokeping
+            key: isp.smokeping.raw.10
+        - color: '00CC00'
+          item:
+            host: ISP.Tools Smokeping
+            key: isp.smokeping.raw.11
+        - color: '3366FF'
+          item:
+            host: ISP.Tools Smokeping
+            key: isp.smokeping.raw.12
+        - color: 'FF9900'
+          item:
+            host: ISP.Tools Smokeping
+            key: isp.smokeping.raw.13
+        - color: '9966CC'
+          item:
+            host: ISP.Tools Smokeping
+            key: isp.smokeping.raw.14
+        - color: 'FF3333'
+          item:
+            host: ISP.Tools Smokeping
+            key: isp.smokeping.raw.15
+        - color: '00CCCC'
+          item:
+            host: ISP.Tools Smokeping
+            key: isp.smokeping.raw.16
+        - color: 'CC6600'
+          item:
+            host: ISP.Tools Smokeping
+            key: isp.smokeping.raw.17
+        - color: '339966'
+          item:
+            host: ISP.Tools Smokeping
+            key: isp.smokeping.raw.18
+        - color: '663399'
+          item:
+            host: ISP.Tools Smokeping
+            key: isp.smokeping.raw.19
+        - color: 'FF0066'
+          item:
+            host: ISP.Tools Smokeping
+            key: isp.smokeping.raw.20
