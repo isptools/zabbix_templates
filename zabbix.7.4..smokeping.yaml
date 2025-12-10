@@ -12,9 +12,27 @@ zabbix_export:
 
       macros:
         - macro: '{$PROBE_ID}'
-          value: '168'
+          value: '0'
         - macro: '{$RAPIDAPI_KEY}'
           value: CHAVE_AQUI
+        - macro: '{$SMOKEPING.LOSS.WARN}'
+          value: '0'
+          description: 'Warning threshold for packet loss (%)'
+        - macro: '{$SMOKEPING.LOSS.HIGH}'
+          value: '20'
+          description: 'High threshold for packet loss (%)'
+        - macro: '{$SMOKEPING.LOSS.CRIT}'
+          value: '50'
+          description: 'Critical threshold for packet loss (%)'
+        - macro: '{$SMOKEPING.RTT.WARN}'
+          value: '80'
+          description: 'Warning threshold for median RTT (ms)'
+        - macro: '{$SMOKEPING.RTT.HIGH}'
+          value: '150'
+          description: 'High threshold for median RTT (ms)'
+        - macro: '{$SMOKEPING.RTT.MAX}'
+          value: '250'
+          description: 'Threshold for max RTT spikes (ms)'
 
       items:
         - uuid: a0d8bcc829d44b1683f71c6ec6fecf61
@@ -37,6 +55,13 @@ zabbix_export:
           key: isp.smokeping.min
           delay: '0'
           value_type: FLOAT
+          units: ms
+          description: 'Minimum Round Trip Time observed.'
+          tags:
+            - tag: component
+              value: network
+            - tag: component
+              value: smokeping
           master_item:
             key: isp.smokeping.raw
           preprocessing:
@@ -50,6 +75,13 @@ zabbix_export:
           key: isp.smokeping.median
           delay: '0'
           value_type: FLOAT
+          units: ms
+          description: 'Median Round Trip Time observed.'
+          tags:
+            - tag: component
+              value: network
+            - tag: component
+              value: smokeping
           master_item:
             key: isp.smokeping.raw
           preprocessing:
@@ -63,6 +95,13 @@ zabbix_export:
           key: isp.smokeping.max
           delay: '0'
           value_type: FLOAT
+          units: ms
+          description: 'Maximum Round Trip Time observed.'
+          tags:
+            - tag: component
+              value: network
+            - tag: component
+              value: smokeping
           master_item:
             key: isp.smokeping.raw
           preprocessing:
@@ -76,6 +115,13 @@ zabbix_export:
           key: isp.smokeping.loss
           delay: '0'
           value_type: FLOAT
+          units: '%'
+          description: 'Percentage of packet loss.'
+          tags:
+            - tag: component
+              value: network
+            - tag: component
+              value: smokeping
           master_item:
             key: isp.smokeping.raw
           preprocessing:
@@ -89,6 +135,12 @@ zabbix_export:
           key: isp.smokeping.ttl
           delay: '0'
           value_type: UNSIGNED
+          description: 'Time To Live.'
+          tags:
+            - tag: component
+              value: network
+            - tag: component
+              value: smokeping
           master_item:
             key: isp.smokeping.raw
           preprocessing:
@@ -102,6 +154,12 @@ zabbix_export:
           key: isp.smokeping.sent
           delay: '0'
           value_type: UNSIGNED
+          description: 'Number of packets sent.'
+          tags:
+            - tag: component
+              value: network
+            - tag: component
+              value: smokeping
           master_item:
             key: isp.smokeping.raw
           preprocessing:
@@ -115,6 +173,12 @@ zabbix_export:
           key: isp.smokeping.received
           delay: '0'
           value_type: UNSIGNED
+          description: 'Number of packets received.'
+          tags:
+            - tag: component
+              value: network
+            - tag: component
+              value: smokeping
           master_item:
             key: isp.smokeping.raw
           preprocessing:
@@ -128,6 +192,12 @@ zabbix_export:
           key: isp.smokeping.timestamp
           delay: '0'
           value_type: TEXT
+          description: 'Timestamp of the measurement.'
+          tags:
+            - tag: component
+              value: network
+            - tag: component
+              value: smokeping
           master_item:
             key: isp.smokeping.raw
           preprocessing:
@@ -141,6 +211,12 @@ zabbix_export:
           key: isp.smokeping.raw.1
           delay: '0'
           value_type: FLOAT
+          units: ms
+          tags:
+            - tag: component
+              value: network
+            - tag: component
+              value: smokeping
           master_item:
             key: isp.smokeping.raw
           preprocessing:
@@ -154,6 +230,12 @@ zabbix_export:
           key: isp.smokeping.raw.2
           delay: '0'
           value_type: FLOAT
+          units: ms
+          tags:
+            - tag: component
+              value: network
+            - tag: component
+              value: smokeping
           master_item:
             key: isp.smokeping.raw
           preprocessing:
@@ -167,6 +249,12 @@ zabbix_export:
           key: isp.smokeping.raw.3
           delay: '0'
           value_type: FLOAT
+          units: ms
+          tags:
+            - tag: component
+              value: network
+            - tag: component
+              value: smokeping
           master_item:
             key: isp.smokeping.raw
           preprocessing:
@@ -180,6 +268,12 @@ zabbix_export:
           key: isp.smokeping.raw.4
           delay: '0'
           value_type: FLOAT
+          units: ms
+          tags:
+            - tag: component
+              value: network
+            - tag: component
+              value: smokeping
           master_item:
             key: isp.smokeping.raw
           preprocessing:
@@ -193,6 +287,12 @@ zabbix_export:
           key: isp.smokeping.raw.5
           delay: '0'
           value_type: FLOAT
+          units: ms
+          tags:
+            - tag: component
+              value: network
+            - tag: component
+              value: smokeping
           master_item:
             key: isp.smokeping.raw
           preprocessing:
@@ -206,6 +306,12 @@ zabbix_export:
           key: isp.smokeping.raw.6
           delay: '0'
           value_type: FLOAT
+          units: ms
+          tags:
+            - tag: component
+              value: network
+            - tag: component
+              value: smokeping
           master_item:
             key: isp.smokeping.raw
           preprocessing:
@@ -219,6 +325,12 @@ zabbix_export:
           key: isp.smokeping.raw.7
           delay: '0'
           value_type: FLOAT
+          units: ms
+          tags:
+            - tag: component
+              value: network
+            - tag: component
+              value: smokeping
           master_item:
             key: isp.smokeping.raw
           preprocessing:
@@ -232,6 +344,12 @@ zabbix_export:
           key: isp.smokeping.raw.8
           delay: '0'
           value_type: FLOAT
+          units: ms
+          tags:
+            - tag: component
+              value: network
+            - tag: component
+              value: smokeping
           master_item:
             key: isp.smokeping.raw
           preprocessing:
@@ -245,6 +363,12 @@ zabbix_export:
           key: isp.smokeping.raw.9
           delay: '0'
           value_type: FLOAT
+          units: ms
+          tags:
+            - tag: component
+              value: network
+            - tag: component
+              value: smokeping
           master_item:
             key: isp.smokeping.raw
           preprocessing:
@@ -258,6 +382,12 @@ zabbix_export:
           key: isp.smokeping.raw.10
           delay: '0'
           value_type: FLOAT
+          units: ms
+          tags:
+            - tag: component
+              value: network
+            - tag: component
+              value: smokeping
           master_item:
             key: isp.smokeping.raw
           preprocessing:
@@ -271,6 +401,12 @@ zabbix_export:
           key: isp.smokeping.raw.11
           delay: '0'
           value_type: FLOAT
+          units: ms
+          tags:
+            - tag: component
+              value: network
+            - tag: component
+              value: smokeping
           master_item:
             key: isp.smokeping.raw
           preprocessing:
@@ -284,6 +420,12 @@ zabbix_export:
           key: isp.smokeping.raw.12
           delay: '0'
           value_type: FLOAT
+          units: ms
+          tags:
+            - tag: component
+              value: network
+            - tag: component
+              value: smokeping
           master_item:
             key: isp.smokeping.raw
           preprocessing:
@@ -297,6 +439,12 @@ zabbix_export:
           key: isp.smokeping.raw.13
           delay: '0'
           value_type: FLOAT
+          units: ms
+          tags:
+            - tag: component
+              value: network
+            - tag: component
+              value: smokeping
           master_item:
             key: isp.smokeping.raw
           preprocessing:
@@ -310,6 +458,12 @@ zabbix_export:
           key: isp.smokeping.raw.14
           delay: '0'
           value_type: FLOAT
+          units: ms
+          tags:
+            - tag: component
+              value: network
+            - tag: component
+              value: smokeping
           master_item:
             key: isp.smokeping.raw
           preprocessing:
@@ -323,6 +477,12 @@ zabbix_export:
           key: isp.smokeping.raw.15
           delay: '0'
           value_type: FLOAT
+          units: ms
+          tags:
+            - tag: component
+              value: network
+            - tag: component
+              value: smokeping
           master_item:
             key: isp.smokeping.raw
           preprocessing:
@@ -336,6 +496,12 @@ zabbix_export:
           key: isp.smokeping.raw.16
           delay: '0'
           value_type: FLOAT
+          units: ms
+          tags:
+            - tag: component
+              value: network
+            - tag: component
+              value: smokeping
           master_item:
             key: isp.smokeping.raw
           preprocessing:
@@ -349,6 +515,12 @@ zabbix_export:
           key: isp.smokeping.raw.17
           delay: '0'
           value_type: FLOAT
+          units: ms
+          tags:
+            - tag: component
+              value: network
+            - tag: component
+              value: smokeping
           master_item:
             key: isp.smokeping.raw
           preprocessing:
@@ -362,6 +534,12 @@ zabbix_export:
           key: isp.smokeping.raw.18
           delay: '0'
           value_type: FLOAT
+          units: ms
+          tags:
+            - tag: component
+              value: network
+            - tag: component
+              value: smokeping
           master_item:
             key: isp.smokeping.raw
           preprocessing:
@@ -375,6 +553,12 @@ zabbix_export:
           key: isp.smokeping.raw.19
           delay: '0'
           value_type: FLOAT
+          units: ms
+          tags:
+            - tag: component
+              value: network
+            - tag: component
+              value: smokeping
           master_item:
             key: isp.smokeping.raw
           preprocessing:
@@ -388,6 +572,12 @@ zabbix_export:
           key: isp.smokeping.raw.20
           delay: '0'
           value_type: FLOAT
+          units: ms
+          tags:
+            - tag: component
+              value: network
+            - tag: component
+              value: smokeping
           master_item:
             key: isp.smokeping.raw
           preprocessing:
@@ -397,32 +587,32 @@ zabbix_export:
 
   triggers:
     - uuid: 7d4cba39c4c74c52b53f3ff9ea34af97
-      expression: last(/ISP.Tools Smokeping/isp.smokeping.loss)>0
+      expression: last(/ISP.Tools Smokeping/isp.smokeping.loss)>{$SMOKEPING.LOSS.WARN}
       name: Smokeping - Perda de pacotes detectada
       priority: WARNING
 
     - uuid: b31bfe6835fa4cc097c220e721cda11e
-      expression: last(/ISP.Tools Smokeping/isp.smokeping.loss)>20
+      expression: last(/ISP.Tools Smokeping/isp.smokeping.loss)>{$SMOKEPING.LOSS.HIGH}
       name: Smokeping - Perda acima de 20%
       priority: AVERAGE
 
     - uuid: 64db8e249a614f138cff7b7b175862f6
-      expression: last(/ISP.Tools Smokeping/isp.smokeping.loss)>50
+      expression: last(/ISP.Tools Smokeping/isp.smokeping.loss)>{$SMOKEPING.LOSS.CRIT}
       name: Smokeping - Perda acima de 50%
       priority: HIGH
 
     - uuid: 2bbdd51cc7834b3b9af12e418987f796
-      expression: last(/ISP.Tools Smokeping/isp.smokeping.median)>80
+      expression: last(/ISP.Tools Smokeping/isp.smokeping.median)>{$SMOKEPING.RTT.WARN}
       name: Smokeping - Latência elevada (RTT mediano > 80 ms)
       priority: WARNING
 
     - uuid: 8f0b2b6bec344ab2b28e3d8cf5a73232
-      expression: last(/ISP.Tools Smokeping/isp.smokeping.median)>150
+      expression: last(/ISP.Tools Smokeping/isp.smokeping.median)>{$SMOKEPING.RTT.HIGH}
       name: Smokeping - Latência muito alta (RTT > 150 ms)
       priority: AVERAGE
 
     - uuid: afa78ee64da241979f5261d10d9a220a
-      expression: last(/ISP.Tools Smokeping/isp.smokeping.max)>250
+      expression: last(/ISP.Tools Smokeping/isp.smokeping.max)>{$SMOKEPING.RTT.MAX}
       name: Smokeping - Picos de latência (> 250 ms)
       priority: HIGH
 
